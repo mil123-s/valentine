@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Untuk Kamu ❤️</title>
+
+  <style>
+    body{
+      margin:0;
+      overflow:hidden;
+      font-family:Arial;
+      text-align:center;
+      color:white;
+
+      /* 🌸 background halus bergerak */
+      background: linear-gradient(-45deg,#ffd6e0,#e7c6ff,#cdb4db,#ffc8dd);
+      background-size:400% 400%;
+      animation:bgGerak 12s ease infinite;
+    }
+
+    @keyframes bgGerak{
+      0%{background-position:0% 50%;}
+      50%{background-position:100% 50%;}
+      100%{background-position:0% 50%;}
+    }
+
+    /* 💖 halaman awal */
+    #start{
+      position:absolute;
+      width:100%;
+      height:100%;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      flex-direction:column;
+      background:linear-gradient(135deg,#ffafcc,#cdb4db);
+      cursor:pointer;
+      z-index:3;
+    }
+
+    /* 💗 halaman utama */
+    #main{
+      display:none;
+      height:100vh;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+    }
+
+    img.foto-utama{
+      width:220px;
+      border-radius:25px;
+      box-shadow:0 0 30px #ff8fab;
+      margin:15px;
+      animation:melayang 4s ease-in-out infinite;
+    }
+
+    @keyframes melayang{
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-15px)}
+    }
+
+    button{
+      margin-top:20px;
+      padding:15px 30px;
+      font-size:18px;
+      border:none;
+      border-radius:20px;
+      background:#ff4d6d;
+      color:white;
+      cursor:pointer;
+      box-shadow:0 0 20px #ff8fab;
+    }
+
+    /* 💗 love jatuh */
+    .love{
+      position:absolute;
+      font-size:22px;
+      animation:jatuh linear infinite;
+    }
+
+    @keyframes jatuh{
+      0%{transform:translateY(-100px);}
+      100%{transform:translateY(100vh);}
+    }
+
+    /* 💗 foto melayang terpisah rapi */
+    .foto-float{
+      position:absolute;
+      width:150px;
+      border-radius:20px;
+      box-shadow:0 0 20px #ff8fab;
+      opacity:0;
+      transform:scale(0);
+      transition:1s;
+      animation:melayang 6s ease-in-out infinite;
+    }
+
+    #typing{
+      font-size:22px;
+      margin-top:10px;
+      text-shadow:0 0 10px #ff8fab;
+      min-height:40px;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- 💖 HALAMAN PEMBUKA -->
+<div id="start" onclick="mulai()">
+  <h1>Klik di sini 💖</h1>
+  <p>Aku punya sesuatu untuk kamu...</p>
+</div>
+
+<!-- 💗 HALAMAN UTAMA -->
+<div id="main">
+  <h1>Hai Kamu ❤️</h1>
+
+  <img src="foto1.jpg" class="foto-utama">
+
+  <div id="typing"></div>
+
+  <button onclick="munculFoto()">💗 PENCET INI 💗</button>
+</div>
+
+<audio id="musik" src="lagu.mp3" loop></audio>
+
+<script>
+
+// 💖 masuk halaman utama
+function mulai(){
+  document.getElementById("start").style.display="none";
+  document.getElementById("main").style.display="flex";
+  document.getElementById("musik").play();
+  ketik();
+}
+
+// 💌 teks ketik romantis
+function ketik(){
+  let pesan="                                         Happy Valentine's SAYANG ❤️💖";
+  let i=0;
+
+  let inter=setInterval(()=>{
+    document.getElementById("typing").innerHTML+=pesan[i];
+    i++;
+    if(i>=pesan.length) clearInterval(inter);
+  },50);
+}
+
+// 💗 efek love jatuh
+setInterval(()=>{
+  let love=document.createElement("div");
+  love.className="love";
+  love.innerHTML="💗";
+  love.style.left=Math.random()*100+"vw";
+  love.style.animationDuration=(3+Math.random()*3)+"s";
+  document.body.appendChild(love);
+  setTimeout(()=>love.remove(),6000);
+},300);
+
+
+// 📸 tombol → foto rapi melayang
+function munculFoto(){
+
+  let fotos=[
+    "foto1.jpg",
+    "foto2.jpg",
+    "foto3.jpg",
+    "foto4.jpg",
+    "foto5.jpg",
+    "foto6.jpg"
+  ];
+
+  // posisi rapi di layar
+  let posisi=[
+    {top:"10%", left:"10%"},
+    {top:"10%", right:"10%"},
+    {top:"35%", left:"5%"},
+    {top:"35%", right:"5%"},
+    {bottom:"15%", left:"20%"},
+    {bottom:"15%", right:"20%"}
+  ];
+
+  fotos.forEach((src,i)=>{
+
+    let img=document.createElement("img");
+    img.src=src;
+    img.className="foto-float";
+
+    // pasang posisi rapi
+    Object.assign(img.style, posisi[i]);
+
+    document.body.appendChild(img);
+
+    setTimeout(()=>{
+      img.style.opacity="1";
+      img.style.transform="scale(1)";
+    }, i*400);
+
+  });
+}
+
+</script>
+
+</body>
+</html>
